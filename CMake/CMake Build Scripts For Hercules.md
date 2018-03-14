@@ -1,4 +1,4 @@
-# CMake Build Scripts for Hercules
+> > [Wiki](Home) ▸ **CMake Scripts**
 
 The CMake build scripts for Hercules supports the compilation of Hercules on the following systems:
 
