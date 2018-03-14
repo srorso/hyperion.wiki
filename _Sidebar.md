@@ -1,6 +1,6 @@
 ### [Welcome to Hercules](Welcome-to-Hercules)
 
-### [[Welcome to Hercules]]
+### [[Welcome-to-Hercules]]
 
 #### Building Hercules
 
