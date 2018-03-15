@@ -2,7 +2,7 @@
 
 #### Building Hercules
 - [Host Systems](Compilers-and-host-systems)
-- [Porting to FreeBSD 9.1](Porting-to-FreeBSD-9.1)
+- [Porting to FreeBSD](Porting-to-FreeBSD-9.1)
 - [FreeBSD](Building-Hercules-on-non-Linux-UNIXen)
 
 #### Running Hercules
