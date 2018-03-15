@@ -38,9 +38,9 @@ Additional content
 <table>
   <tbody>
     <tr>
-      <th>Tables</th>
-      <th align="center">Are</th>
-      <th align="right">Cool</th>
+      <th></th>
+      <th align="center"></th>
+      <th align="right"></th>
     </tr>
     <tr>
       <td><a href="http://hercules-390.github.io/html" target="_blank">
