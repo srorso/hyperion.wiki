@@ -5,7 +5,7 @@
       <img src="http://hercules-390.github.io/html/images/hercpic-rblk-256.gif" alt="Hercules Logo" height="170" width="170">
     </td>
     <td>
-<h3Welcome to the hyperion wiki!</h3>
+<h3>Welcome to the hyperion wiki!</h3>
 
 [[Build information|Compilers-and-host-systems]]
 <br>
