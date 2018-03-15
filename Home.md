@@ -40,7 +40,8 @@ Additional content
       <th align="right">Cool</th>
     </tr>
     <tr>
-      <td>col 3 is</td>
+      <td><a href="http://hercules-390.github.io/html" target="_blank">
+      <img src="http://hercules-390.github.io/html/images/hercpic-rblk-256.gif" alt="Hercules Logo" height="170" width="170"></td>
       <td align="center">right-aligned</td>
       <td align="right">$1600</td>
     </tr>
