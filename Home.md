@@ -38,9 +38,10 @@ Additional content
 <table>
   <tbody>
     <tr>
-      <th></th>
-      <th align="center"></th>
-      <th align="right"></th>
+      <th><a href="http://hercules-390.github.io/html" target="_blank">
+      <img src="http://hercules-390.github.io/html/images/hercpic-rblk-256.gif" alt="Hercules Logo" height="170" width="170"></th>
+      <th align="center">Are</th>
+      <th align="right">Cool</th>
     </tr>
     <tr>
       <td><a href="http://hercules-390.github.io/html" target="_blank">
