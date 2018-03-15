@@ -8,7 +8,10 @@
 <h3>Welcome to the Hyperion wiki!</h3>
 Hercules is an open source software implementation
 <br>
-of the mainframe System/370 and ESA/390, z/Architectures
+of the mainframe System/370 and ESA/390, 
+<br>
+and z/Architectures.
+<br>
 <td>
 </tr>
   </tbody>
