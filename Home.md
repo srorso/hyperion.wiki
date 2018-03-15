@@ -10,9 +10,5 @@ Build information|Compilers-and-host-systems
 <br>
 For developers|Welcome-to-Hercules</td>
     </tr>
-    <tr>
-      <td>col 2 is</td>
-      <td valign="top">centered</td>
-    </tr>
   </tbody>
 </table>
