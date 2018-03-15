@@ -1,8 +1,8 @@
 <talble>
   <tr>
-    <td>
+    <td width="210">
       <a href="http://hercules-390.github.io/html" target="_blank">
-      <img http://hercules-390.github.io/html/images/hercpic-rblk-256.gif alt="Hercules Logo" style="height:170px; width:170px">
+      <img src="http://hercules-390.github.io/html/images/hercpic-rblk-256.gif" alt="Hercules Logo" height="170" width="170">
     </td>
     <td>
 ### Welcome to the hyperion wiki!
