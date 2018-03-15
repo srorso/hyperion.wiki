@@ -17,7 +17,7 @@ For developers|Welcome-to-Hercules
 Another table
 <talble>
 <tr valign="top">
-<td width="210">
+<td>
 Sample text col 1</td>
 <td>
 <h3>Welcome to the hyperion wiki!</h3>
