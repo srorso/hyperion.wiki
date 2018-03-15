@@ -1,4 +1,4 @@
-### [Welcome](Welcome-to-Hercules)
+### [Welcome to Hercules](Welcome-to-Hercules)
 
 #### Building Hercules
 - [Host Systems](Compilers-and-host-systems)
