@@ -1,9 +1,9 @@
 ### [Welcome to Hercules](Welcome-to-Hercules)
 
 #### Building Hercules
-- [Non-Linux UNIX-like systems](Building-Hercules-on-non-Linux-UNIXen)
 - [Host Systems](Compilers-and-host-systems)
 - [Porting to FreeBSD 9.1](Porting-to-FreeBSD-9.1)
+- [FreeBSD](Building-Hercules-on-non-Linux-UNIXen)
 
 #### Running Hercules
 - [Hints & Tips](Hints-and-tips-for-running-Hercules-on-UNIX)
