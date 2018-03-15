@@ -7,9 +7,9 @@
     <td>
 <h3>Welcome to the hyperion wiki!</h3>
 
-[[Build information|Compilers-and-host-systems]]
+Build information|Compilers-and-host-systems
 <br>
-[[For developers|Welcome-to-Hercules]]
+For developers|Welcome-to-Hercules
 <br>
 </td>
   </tr>
