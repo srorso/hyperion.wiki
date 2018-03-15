@@ -1,5 +1,5 @@
 
-<table width="100%" border="0">
+<table width="100%" border="0" frame="void" rules="none">
   <tbody>
     <tr>
       <td><a href="http://hercules-390.github.io/html" target="_blank">
