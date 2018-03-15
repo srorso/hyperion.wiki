@@ -12,7 +12,7 @@ For developers|Welcome-to-Hercules</th>
     </tr>
     <tr>
       <td>col 2 is</td>
-      <td align="center">centered</td>
+      <td valign="top">centered</td>
     </tr>
   </tbody>
 </table>
