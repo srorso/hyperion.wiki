@@ -1,5 +1,3 @@
-![Hercules Logo](http://hercules-390.github.io/html/images/hercpic-rblk-256.gif)
-
 ### [Welcome to Hercules](Welcome-to-Hercules)
 
 #### Building Hercules
