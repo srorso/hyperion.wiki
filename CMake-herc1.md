@@ -11,9 +11,10 @@ Two scripts define the Hercules build options, set defaults for those options, a
 
 ### [Herc12\_OptEdit](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake)
 
-- If help has been requested (`-DHELP=YES`), displays help and returns without editing any options.
-- Edits all yes-no options for a valid abbreviation of Yes or No.
-- If c options have been provided in `ADD-CFLAGS` and/or `OPTIMIZATION`, run a trial compilation to validate the options.  
+If help has been requested (`-DHELP=YES`), displays help and returns without editing any options.
+
+Edits all yes-no options for a valid abbreviation of Yes or No.
+If c options have been provided in `ADD-CFLAGS` and/or `OPTIMIZATION`, run a trial compilation to validate the options.  
 - Validates the Bzip2-related options for consistency.  For example, one cannot specify `-DCCKD-BZIP2=Yes` and `-DBZIP2=NO`.
 - Validates the Zlib-related options for consistency.  
 - Verifies that all directory options, _e.g.,_ `-DBZIP2_DIR`, point to existing directories that contain an importable CMake target for the respective package.  
