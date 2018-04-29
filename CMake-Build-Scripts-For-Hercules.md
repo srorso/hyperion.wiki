@@ -1,9 +1,10 @@
 > [Wiki](Home) ▸ **CMake Scripts**
 
-- [Supported Target Systems](#supported-target-systems)
-- [External Packages](#external-packages)
-- [The CMake Scripts](the-cmake-scripts)
-- 
+- [Supported Target Systems](#supported-target-systems) - UNIX-like, Windows, macOS
+- [Supported Build Tools](#supported-build-tools) - JOM, Make, MSVC, Ninja, Xcode
+- [Multiple-Configuration Builds](#multiple-configuration-builds) - Release versus Debug
+- [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, REXX, Zlib
+- [The CMake Scripts](#the-cmake-scripts) 
 
 ### Supported Target Systems
 
@@ -11,12 +12,26 @@ The CMake build scripts for Hercules supports the compilation of Hercules on the
 
 - Windows 64-bit or newer using Visual Studio 2008 or newer.  
 - GNU/Linux systems, such as Debian, Fedora, and Leap using GNU Make
-- UNIX-like systems, including FreeBSD and Solaris, using BSD Make
+- Other UNIX-like systems, including FreeBSD and Solaris, using BSD Make
 - macOS using Xcode or Xcode Command Line Tools.  
 
 The Ninja build tool is supported in all environments.  On Windows, the Visual Studio 2017 Build Tools may be used, and the JOM build tool may be used in place of the NMake or MSBuild build tool.  
 
+#### Systems Known to be Unsupported
+
+- **NetBSD**: A number of changes are needed to enable builds of Hercules on NetBSD.  These are under investigation. 
+- **OpenBSD**: OpenBSD does not support Thread-Level Storage (TLS).  SoftFloat-3a For Hercules requires TLS.   
+
+### Supported Build Tools
+
 ### External Packages
+
+Hercules uses the following external packages.  Some are required, others are optional based on the functions that Hercules will offer.  Build options exist to use previously-built external packages, and a build option allows multiple Hercules builds to share external package builds.   Absent options, external packages are built in the Hercules build directory.  
+
+- SoftFloat-3a:  Required.  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project if needed, or it will use a previously built SoftFloat-3a For Hercules.  
+- BZip: Not required.  Default: if the version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than that in the Hercules-390 project, the project repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.
+- Zlib: Not required.  Default: if the version of the Zlib development library is at least as new as the version in the Hercules-390 project, it is used.  If Zlib is not installed or is older than that in the Hercules-390 project, the project repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
+- PCRE (Windows only): Optional for Windows, and not required for UNIX-like target systems.  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  If Zlib is not installed or is older than that in the Hercules-390 project, the project repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
 
 ### The CMake Scripts
 
