@@ -2,17 +2,28 @@
 
 The CMake build scripts for Hercules supports the compilation of Hercules on the following systems:
 
-- Windows (Windows XP 64-bit or newer)
-- GNU/Linux systems, such as Debian, Fedora, and Leap.
-- UNIX-like systems, including FreeBSD and Solaris
-- macOS
+- Windows 64-bit or newer using Visual Studio 2008 or newer.  
+- GNU/Linux systems, such as Debian, Fedora, and Leap using GNU Make
+- UNIX-like systems, including FreeBSD and Solaris, using BSD Make
+- macOS using Xcode or Xcode Command Line Tools.  
+
+The Ninja build tool is supported in all environments.  On Windows, the Visual Studio 2017 Build Tools may be used, and the JOM build tool may be used in place of the NMake or MSBuild build tool.  
 
 The CMake build scripts include the following:
 
 - [CMakeLists.txt](CMake-CMakeLists.txt-Files) files in each of three directories
-- CMake scripts in subdirectory CMake with file extension .cmake
+- CMake scripts in subdirectory CMake with file extension .cmake, organized as follows:
+	- Common functions (Herc0*.cmake)
+	- Build options definition and syntax edits ([Herc1*.cmake](CMake-herc1))
+	- Probes of the target system, userland, and c compiler (Herc2*.cmake)
+	- Set compiler-specific options (Herc3*.cmake)
+	- Create CMake targets for external packages (Herc41_CreateTargets.cmake)
+	- Create targets for Hercules (herc6*.cmake)
 - A set of c sample programs used to test compiler and system properties, also in subdirectory CMake.  
-- Two configuration files with file extension .in, in CMake.
+- Two configuration prototype files with file extension .in, in CMake.
+
+Comments within the build scripts are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
+
 
 
 ***
