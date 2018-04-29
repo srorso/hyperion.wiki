@@ -1,5 +1,12 @@
 > [Wiki](Home) ▸ **CMake Scripts**
 
+- [Supported Target Systems](#supported-target-systems)
+- [External Packages](#external-packages)
+- [The CMake Scripts](the-cmake-scripts)
+- 
+
+### Supported Target Systems
+
 The CMake build scripts for Hercules supports the compilation of Hercules on the following systems:
 
 - Windows 64-bit or newer using Visual Studio 2008 or newer.  
@@ -9,13 +16,17 @@ The CMake build scripts for Hercules supports the compilation of Hercules on the
 
 The Ninja build tool is supported in all environments.  On Windows, the Visual Studio 2017 Build Tools may be used, and the JOM build tool may be used in place of the NMake or MSBuild build tool.  
 
+### External Packages
+
+### The CMake Scripts
+
 The CMake build scripts include the following:
 
 - [CMakeLists.txt](CMake-CMakeLists.txt-Files) files in each of three directories
 - CMake scripts in subdirectory CMake with file extension .cmake, organized as follows:
 	- Common functions (Herc0*.cmake)
-	- Build options definition and syntax edits ([Herc1*.cmake](CMake-herc1))
-	- Probes of the target system, userland, and c compiler (Herc2*.cmake)
+	- Build options definition and syntax edits ([Herc1x.cmake](CMake-herc1x))
+	- Probes of the target system, userland, and c compiler [Herc2x.cmake](CMake-Herc2x)
 	- Set compiler-specific options (Herc3*.cmake)
 	- Create CMake targets for external packages (Herc41_CreateTargets.cmake)
 	- Create targets for Hercules (herc6*.cmake)
