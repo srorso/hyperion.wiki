@@ -11,7 +11,8 @@ Defines a short description and longer help text for those options.
 Creates a list of all defined options to enable display of help text by the parent CMakeLists.txt.  
 
 Sets defaults for all options.  Defaults may vary depending on system type (Windows, macOS, UNIX-like).  
----
+
+====
 ### [Herc12\_OptEdit](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake)
 
 If help has been requested (`-DHELP=YES`), displays help and returns without editing any options.  
