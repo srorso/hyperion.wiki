@@ -2,7 +2,7 @@
 
 Two scripts define the Hercules build options, set defaults for those options, and edit user-provided option values.
 - [Herc10\_OptDef.cmake](#Herc10\_OptDef) - Define available build options
-- [Herc12\_OptEdit.cmake]("Herc12\_OptEdit) - Edit user-provided build option values
+- [Herc12\_OptEdit.cmake](#Herc12\_OptEdit) - Edit user-provided build option values
 
 #### [Herc10\_OptDef](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc10_OptDef.cmake) 
 
