@@ -4,10 +4,10 @@ Two scripts define the Hercules build options, set defaults for those options, a
 
 ### [Herc10\_OptDef](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc10_OptDef.cmake) 
 
-- Defines Hercules-specific build options
-- Defines a short description and longer help text for those options.
-- Creates a list of all defined options to enable display of help text by the parent CMakeLists.txt.  
-- Sets defaults for all options.  Defaults may vary depending on system type (Windows, macOS, UNIX-like).  
+Defines Hercules-specific build options
+Defines a short description and longer help text for those options.
+Creates a list of all defined options to enable display of help text by the parent CMakeLists.txt.  
+Sets defaults for all options.  Defaults may vary depending on system type (Windows, macOS, UNIX-like).  
 
 ### [Herc12\_OptEdit](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake)
 
