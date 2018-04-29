@@ -1,4 +1,4 @@
-<style>
+<style
     th.noborder, td.noborder {
         border-style: none;
     }
