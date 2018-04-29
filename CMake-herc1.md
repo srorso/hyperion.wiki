@@ -1,25 +1,17 @@
-<style
-    th.noborder, td.noborder {
-        border-style: none;
-    }
-    li.spaced:not(:last-child) {
-        margin-bottom: 5px;
-    }
-
-</style>
 > [Wiki](Home) ▸ [CMake Scripts](CMake-Build-Scripts-For-Hercules) ▸ **Herc1*.cmake**
-
 
 Two scripts define the Hercules build options, set defaults for those options, and edit user-provided option values.
 
 ### [Herc10\_OptDef](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc10_OptDef.cmake) 
+
 - Defines Hercules-specific build options
 - Defines a short description and longer help text for those options.
 - Creates a list of all defined options to enable display of help text by the parent CMakeLists.txt.  
 - Sets defaults for all options.  Defaults may vary depending on system type (Windows, macOS, UNIX-like).  
 
 ### [Herc12\_OptEdit](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake)
-<ul style="margin-bottom: 0px">
+
+<ul compact>
 <li>- If help has been requested (`-DHELP=YES`), displays help and returns without editing any options.
 <li>- Edits all yes-no options for a valid abbreviation of Yes or No.
 <li>- If c options have been provided in `ADD-CFLAGS` and/or `OPTIMIZATION`, run a trial compilation to validate the options.  
