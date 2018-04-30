@@ -3,8 +3,9 @@
 - [HOWTO](#howto-common-changes) - Quick reference for common changes
 - [Supported Target Systems](#supported-target-systems) - UNIX-like, Windows, macOS
 - [Supported Build Tools](#supported-build-tools) - JOM, Make, MSVC, Ninja, Xcode
+- [Single-Configuration Builds](#multiple-configuration-builds)
 - [Multiple-Configuration Builds](#multiple-configuration-builds) - Release versus Debug
-- [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, REXX, Zlib
+- [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, Zlib
 - [The CMake Scripts](#the-cmake-scripts) 
 
 ### HOWTO: Common Changes
@@ -37,13 +38,13 @@ The Ninja build tool is supported in all environments.  On Windows, the Visual S
 
 ### Supported Build Tools
 
-
+### Single-Configuration Builds
 
 ### Multiple-Configuration Builds
 
 ### External Packages
 
-Hercules uses the following external packages.  Some are required, others are optional based on the functions that Hercules will offer.  Build options exist to use previously-built external packages, and a build option allows multiple Hercules builds to share external package builds.   Absent options, external packages are built in the Hercules build directory.  
+Hercules uses the following external packages.  SoftFloat-3a For Hercules is required.  All others are optional, and if omitted, certain Hercules capabilities will not be included.  Build options exist to use previously-built external packages, and a build option allows multiple Hercules builds to share external package builds.   Absent options, external packages are built in the Hercules build directory.  
 
 - **SoftFloat-3a**:  Required.  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project if needed, or it will use a previously built SoftFloat-3a For Hercules.  
 - **BZip**: Not required.  Default: if the version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than that in the Hercules-390 project, the project repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.

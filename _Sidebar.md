@@ -20,4 +20,6 @@
 - [The Runtest Facility](RUNTEST)
 
 #### [CMake Build Logic](CMake-Build-Scripts-For-Hercules)
-- [CMakeLists.txt](CMake-CMakeLists.txt-Files)
+- [HOWTO](CMake-HOWTO)
+- [Overview](CMake-Overview)
+- [The Scripts](CMake-Scripts)

@@ -4,6 +4,7 @@
 - [Add an executable or library](#add-an-executable-or-library)
 - [Add a header test](#add-a-header-test)
 - [Add a runtest case](#add-a-runtest-case)
+- [Other activities](#other-activities)
 
 ### Add a Source File
 
@@ -64,6 +65,32 @@ File [tests/CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master
 First, add the new test script to the `tests` directory.  
 
 Second, add the test file name to the appropriate group in `tests/CMakeLists.txt`.  
+
+### Other Activities
+
+If you plan to work in other areas of the CMake scripts, you should review all of the CMake-related documentation on this Wiki, and you should spend time reviewing the scripts themselves.  The following is provided to give you a head start on that review.
+
+##### Add a New External Package
+
+The script [Herc41\__Herc41__ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake) builds external packages by calling function `herc_ExtPackageBuild()` in script [Herc02\_ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake).  
+
+You will also need to change [Herc10\_OptDef.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc10_OptDef.cmake) and [Herc12\_OptEdit.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake) to add and edit options that control building the new package or using one installed on the system.  [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake) will also need changes to use the imported target for the new external package when linking Hercules components.  
+
+Review the code in each of the scripts named above for the BZip2 external package to understand what is required for a new package.
+
+##### Add a New Configuration Type
+
+Edit [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) to recognize a new configuration type.  Change all of the following scripts to ensure the correct compiler, linker, and for Windows, resource compiler flags are set as needed to create the configuration:
+
+- [Herc31_COptsAppleGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsAppleGNU.cmake)
+- [Herc31_COptsClang.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsClang.cmake)
+- [Herc31_COptsGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsGNU.cmake)
+- [Herc31_COptsMSVC.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsMSVC.cmake)
+- [Herc31_COptsUnknown.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsUnknown.cmake)
+
+You do not need to change Herc10\_OptDef.cmake nor Herc12\_OptEdit.cmake because the configuration type is specified by a CMake option, not by a Hercules CMake option.  
+
+
 
 ***
 
