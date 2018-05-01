@@ -1,23 +1,11 @@
-> [Wiki](Home) ▸ **CMake Scripts**
+> [Wiki](Home) ▸ **CMake Overview**
 
-- [HOWTO](#howto-common-changes) - Quick reference for common changes
 - [Supported Target Systems](#supported-target-systems) - UNIX-like, Windows, macOS
 - [Supported Build Tools](#supported-build-tools) - JOM, Make, MSVC, Ninja, Xcode
-- [Single-Configuration Builds](#multiple-configuration-builds)
+- [Single-Configuration Builds](#single-configuration-builds)
 - [Multiple-Configuration Builds](#multiple-configuration-builds) - Release versus Debug
 - [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, Zlib
 - [The CMake Scripts](#the-cmake-scripts) 
-
-### HOWTO: Common Changes
-
-A [quick reference](CMake-HOWTO) exists to provide targeted information for the following maintenance activities:
-
-- Add a source file
-- Add an executable or library
-- Add a header test
-- Add a runtest case
-
-While it is a good idea to have a general understanding of how CMake is used to configure a build of Hercules, the HOWTO should allow you to complete quickly these additions.  
 
 ### Supported Target Systems
 
