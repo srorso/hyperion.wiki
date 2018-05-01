@@ -1,11 +1,12 @@
 > [Wiki](Home) ▸ **CMake Overview**
 
 - [Supported Target Systems](#supported-target-systems) - UNIX-like, Windows, macOS
-- [Supported Build Tools](#supported-build-tools) - JOM, Make, MSVC, Ninja, Xcode
-- [Single-Configuration Builds](#single-configuration-builds)
-- [Multiple-Configuration Builds](#multiple-configuration-builds) - Release versus Debug
+	+ [Systems Known to be Unsupported](#systems-known-to-be-unsupported) - NetBSD, OpenBSD
+- [Supported Build Tools](#supported-build-tools) - JOM, Make, Ninja, NMake, Visual Studio, Xcode
+- [Build Configurations](#build-configurations) - Release versus Debug
 - [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, Zlib
-- [The CMake Scripts](#the-cmake-scripts) 
+- [The External Package Directory](#the-external-package-directory)
+- [REXX Packages](#rexx-packages) - Open Object Rexx, Regina Rexx 
 
 ### Supported Target Systems
 
@@ -26,18 +27,56 @@ The Ninja build tool is supported in all environments.  On Windows, the Visual S
 
 ### Supported Build Tools
 
-### Single-Configuration Builds
+The CMake scripts for Hercules will create build scripts and configuration files for any of the following build tools:
 
-### Multiple-Configuration Builds
+| Tool | Config | System | Notes |
+|------|--------|--------|-------|
+|GNU Make|Single|Linux, macOS| N/A|
+|JOM   | Single |Windows | [https://wiki.qt.io/Jom]. A replacement for NMake that includes support for parallel builds.|
+|Ninja | Single |BSD, Linux, macOS, Solaris, Windows|[https://ninja-build.org/].  An alternative to Make with a focus on speed.  It is faster; give it a try|
+|NMake | Single |Windows| Deprecated by Microsoft. A stand-alone build tool provided with older Microsoft Software Development Kits, older versions of Visual Studio, and with Visual C Express Edition 2008.  |
+|Visual Studio| Multiple|Windows|Can use the command line build tool devenv or MSBuild, or build in the IDE.  Visual Studio 2017 Build Tools can be used.|
+|Xcode| Multiple|macOS|Can use the command line build tool Xcode-build or build in the IDE.  Xcode Command Line Tools can be used.|
+
+CMake should be able to create build scripts and configuration files for any build tool supported on the target system by CMake.  But the above build tools have been tested.  
+
+### Build Configurations
+
+The CMake scripts for Hercules support two build configurations:
+
+**Release**: Optimization at the O2 level with debugging information and symbols.  This really matches the configuration that would be expected with `RelWithDebInfo`.
+
+**Debug**: No optimization (O0) with debugging information and symbols. 
+
+`Release` is set up as `RelWithDebInfo` because Hercules-390 is under development.  A future activity would be to add `RelWithDebInfo` as a configuration type and make it the default.  
+
+When using a single-configuration build tool (GNU or BSD Make, JOM, Ninja, NMake), the build configuration is fixed when CMake is run.  To build a different configuration, CMake must be re-run.  
+
+When using a multi-configuration build tool (Visual C Express Edition, Visual Studio, Xcode), The build configuration is selected when the build tool is invoked.  CMake need not be re-run to build a different build configuration. 
+
+Note: on macOS, the build configuration passed to CMake or CTest is case sensitive; `release` is _not_ the same as `Release`.  On Windows, the build configuration name is not case sensitive.  
 
 ### External Packages
 
 Hercules uses the following external packages.  SoftFloat-3a For Hercules is required.  All others are optional, and if omitted, certain Hercules capabilities will not be included.  Build options exist to use previously-built external packages, and a build option allows multiple Hercules builds to share external package builds.   Absent options, external packages are built in the Hercules build directory.  
 
-- **SoftFloat-3a**:  Required.  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project if needed, or it will use a previously built SoftFloat-3a For Hercules.  
-- **BZip**: Not required.  Default: if the version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than that in the Hercules-390 project, the project repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.
-- **Zlib**: Not required.  Default: if the version of the Zlib development library is at least as new as the version in the Hercules-390 project, it is used.  If Zlib is not installed or is older than that in the Hercules-390 project, the project repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
-- **PCRE** (Windows only): Optional for Windows, and not required for UNIX-like target systems.  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  If Zlib is not installed or is older than that in the Hercules-390 project, the project repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
+**SoftFloat-3a**:  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project, or it will use a previously built SoftFloat-3a For Hercules if -DS3FH_DIR points to it.  
+
+**BZip**: If the system-installed version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than the version in the Hercules-390 project, the Hercules-390 repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.
+
+**Zlib**: If the version of the Zlib development library is at least as new as the version in the Hercules-390 project, it is used.  If Zlib is not installed or is older than that in the Hercules-390 project, the Hercules-390 repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
+
+**PCRE** (Windows only; not required for UNIX-like or macOS target systems.)  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  The build scripts will clone and build PCRE  from the Hercules-390 github project, or it will use a previously built PCRE if -PCRE_DIR points to it.  
+
+### The External Package Directory
+
+### REXX Packages
+
+The CMake scripts use REXX to execute the test programs in the tests directory (`runtest.rexx`)and to reduce the Hercules log output to test results (`redtest.rexx`).  Hercules will also optionally allows REXX scripts to be run from the Hercules console.  Either of two REXX packages are supported: [Open Object Rexx](http://www.oorexx.org) and [Regina Rexx](https://regina-rexx.sourceforge.io).  Other REXX packages might work with the .rexx scripts, but Hercules-390 cannot integrated with other REXX packages.  
+
+On UNIX-like systems and macOS, the CMake scripts expect the REXX package(s) to be installed in standard system locations such as `/usr/bin` or `/usr/local/bin` depending on the distribution being used.  
+
+On Windows, the CMake scripts query the Windows Registry to find the installation directory for each REXX package.  If building a 32-bit Hercules on a 64-bit system, the scripts look for a 32-bit version of each REXX package.  
 
 ### The CMake Scripts
 
