@@ -1,4 +1,4 @@
-> [Wiki](Home) [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMakeLists.txt**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMakeLists.txt**
 
 CMakeLists.txt files in the Hyperion source directory and the subdirectories crypto and decNumber.
 
@@ -15,10 +15,7 @@ The following is done:
 - Includes CMake functions, both CMake-provided and CMake/Herc00_Includes.cmake, needed for the rest of the configuration. 
 - Calls the following sub-scripts to perform each of the steps in the configuration of Hercules.  All reside in the CMake subdirectory and have .cmake file extensions.  
  - One of the following scripts are run to set option flags for the compiler and linker. Multiple groups of flags are set: one for all compilations, one for Debug compilations, one for Release compilations.  Similar groups are used for the linker.
-  - Herc31\_CoptsAppleGNU - gcc on (very old) macOS systems
-  - Herc31\_CoptsGNU - gcc or clang on other than macOS
-  - Herc31\_CoptsMSVC - Microsoft Visual Studio C (MVSC)
-  - Herc31\_CoptsUnknown - unrecognized compiler (includes for the nonce clang on macOS)
+
 - Throughout the execution of the above scripts, error messages are accumulated in an associative array.  If any errors were detected by this point, the array is dumped to the console and the configuration terminated. Errors detected after this point are considered to be internal to the CMake scripts and result in `message( FATAL_ERROR )` termination of configuration.  
 - Herc41\_ExtPackageBuild is run to create CMake external projects for any external packages that must be built from source at the same time Hercules is compiled.  Creation of an external project is the same for any project; Herc02\_ExtPackageBuild contains the function that issues the CMake `add_externalproject()` command.  
 - A list of system link libraries required to link Hercules is assembled based on the results from Herc22\*.  
@@ -26,7 +23,7 @@ The following is done:
 - `config.h` is generated from `CMake/config.h.in` and the information collected during configuration. 
 - `commitinfo.h` is generated from `CMake/commitinfo.h.in` by CMake/Herc01\_GitVer.cmake.  Note: Herc01\_GitVer.cmake is re-run to update `commitinfo.h`every time Hercules is built to capture changes in the git status.
 - A summary of the configuration options is displayed on the console.  
-- Herc60\_CreateTargets is run to create all Hercules targets.  Mapping of source file names to targets is in Herc61\_SlibSources.  
+
 - (Windows only) A command is added to copy external package shared libraries to the build directory.  This is done only for those external packages built from source when Hercules is compiled.  
 - Finally, the tests subdirectory is copied to the build directory.  This eliminates any dependency on the source directory when running tests.  (Note: this needs to be updated so that updates to the source tests directory get propagated to the build directory.)
 
