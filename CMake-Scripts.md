@@ -9,18 +9,18 @@ The CMake build scripts include the following:
 The remaining scripts are in the CMake directory.
 
 CMake scripts with file extension .cmake, organized as follows:
-- Common functions [Herc0x.cmake](CMake-Herc0x)
-- Build options definition and syntax edits ([Herc1x.cmake](CMake-Herc1x))
-- Probes of the target system, userland, and c compiler ([Herc2x.cmake](CMake-Herc2x))
-- Set compiler-specific options [Herc3x.cmake](CMake-Herc3x)
-- Create CMake targets for external packages [Herc41_CreateTargets.cmake](CMake-Herc3x)
-- Create CMake targets for Hercules [Herc6x.cmake]((CMake-Herc6x))
+- [Herc0x.cmake](CMake-Herc0x): Common functions 
+- [Herc1x.cmake](CMake-Herc1x): Build options definition and syntax edits 
+- [Herc2x.cmake](CMake-Herc2x): Probes of the target system, userland, and c compiler
+- [Herc3x.cmake](CMake-Herc3x): Set compiler-specific options
+- [Herc41_CreateTargets.cmake](CMake-Herc4x): Create CMake targets for external packages
+- [Herc6x.cmake]((CMake-Herc6x): Create CMake targets for Hercules
 
-A set of [c sample programs](CMake-C-Programs) used to test compiler and system properties.
+[Sample c programs](CMake-C-Programs) used to test compiler and system properties.
 
-Three [configuration prototype files](CMake-Prototype-Files) with file extension .in.
+[Configuration prototype files](CMake-Prototype-Files) with file extension .in.
 
-Comments within the build scripts are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
+Comments within the build scripts, c programs, and prototype files are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
 
 
 

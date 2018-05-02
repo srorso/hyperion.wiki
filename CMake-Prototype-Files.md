@@ -2,16 +2,16 @@
 
 Two prototype files are used to create headers needed to compile Hercules.  Each defines C preprocessor macros.
 
-- [CMakeconfig.h.in](#cmakeconfig.h.in) - Used to create config.h
-- [cmake_uninstall.cmake.in](#cmake_uninstall.cmake.in) - Used for the uninstall script
-- [commitinfo.h.in](#commitinfo.h.in) - Records git repository status 
+- [CMakeconfig.h.in](#cmakeconfighin) - Used to create config.h
+- [cmake_uninstall.cmake.in](#cmake_uninstallcmakein) - Used for the uninstall script
+- [commitinfo.h.in](#commitinfohin) - Records git repository status 
 
 
-### [CMakeconfig.h.in](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeconfig.h.in)
+### [CMakeconfig.h.in](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeconfig.h.in)
 
-### [cmake_uninstall.cmake.in](https://github.com/hercules-390/hyperion/blob/master/CMake/)cmake_uninstall.cmake.in)
+### [cmake_uninstall.cmake.in](https://github.com/hercules-390/hyperion/blob/master/CMake/cmake_uninstall.cmake.in)
 
-### [commitinfo.h.in](https://github.com/hercules-390/hyperion/blob/master/CMake/)commitinfo.h.in)
+### [commitinfo.h.in](https://github.com/hercules-390/hyperion/blob/master/CMake/commitinfo.h.in)
 
 ***
 
