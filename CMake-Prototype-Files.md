@@ -1,10 +1,10 @@
-> [Wiki](Home) [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMake Prototype Files**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMake Prototype Files**
 
 Two prototype files are used to create headers needed to compile Hercules.  Each defines C preprocessor macros.
 
 - [CMakeconfig.h.in](#cmakeconfighin) - Used to create config.h
 - [cmake_uninstall.cmake.in](#cmake_uninstallcmakein) - Used for the uninstall script
-- [commitinfo.h.in](#commitinfohin) - Records git repository status 
+- [commitinfo.h.in](#commitinfohin) - Records git repository status in commitinfo.h
 
 
 ### [CMakeconfig.h.in](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeconfig.h.in)

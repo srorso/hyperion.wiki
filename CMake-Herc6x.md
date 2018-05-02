@@ -1,4 +1,4 @@
-> [Wiki](Home) [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc6x.cmake**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc6x.cmake**
 
 
 - Herc60\_CreateTargets is run to create all Hercules targets.  Mapping of source file names to targets is in Herc61\_SlibSources.  

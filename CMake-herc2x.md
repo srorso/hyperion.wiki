@@ -1,4 +1,4 @@
-> [Wiki](Home) [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc2x.cmake**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc2x.cmake**
 
 The Herc2x scripts probe the target system and compiler.  The last script uses the results of the probes and the user build options to set CMake variables that control the balance of the build and create config.h.  
 

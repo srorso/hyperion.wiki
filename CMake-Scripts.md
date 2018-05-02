@@ -14,7 +14,7 @@ CMake scripts with file extension .cmake, organized as follows:
 - [Herc2x.cmake](CMake-Herc2x): Probes of the target system, userland, and c compiler
 - [Herc3x.cmake](CMake-Herc3x): Set compiler-specific options
 - [Herc41_CreateTargets.cmake](CMake-Herc4x): Create CMake targets for external packages
-- [Herc6x.cmake]((CMake-Herc6x): Create CMake targets for Hercules
+- [Herc6x.cmake](CMake-Herc6x): Create CMake targets for Hercules
 
 [Sample c programs](CMake-C-Programs) used to test compiler and system properties.
 

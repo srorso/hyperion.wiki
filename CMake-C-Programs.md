@@ -1,31 +1,31 @@
-> [Wiki](Home) [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMake C programs**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **CMake C programs**
 
 A set of c programs are used to test compiler characteristics.
 
-- [CMakeHercTestAtomic.c](#cmakeherctestatomic.c)
-- [CMakeHercTestC11Atomic.c](#cmakeherctestc11atomic.c)
-- [CMakeHercTestC99FlexArrays.c](#cmakeherctestc99flexarrays.c)
-- [CMakeHercTestPackedStruct.c](#cmakeherctestpackedstruct.c)
-- [CMakeHercTestRegparm3.c](#cmakeherctestregparm3.c)
-- [CMakeHercTestStrictAliasing.c](#cmakehercteststrictaliasing.c)
-- [CMakeHercTestStructPadding.c](#cmakehercteststructpadding.c)
-- [CMakeHercTestSync.c](#cmakeherctestsync.c)
+- [CMakeHercTestAtomic.c](#cmakeherctestatomicc)
+- [CMakeHercTestC11Atomic.c](#cmakeherctestc11atomicc)
+- [CMakeHercTestC99FlexArrays.c](#cmakeherctestc99flexarraysc)
+- [CMakeHercTestPackedStruct.c](#cmakeherctestpackedstructc)
+- [CMakeHercTestRegparm3.c](#cmakeherctestregparm3c)
+- [CMakeHercTestStrictAliasing.c](#cmakehercteststrictaliasingc)
+- [CMakeHercTestStructPadding.c](#cmakehercteststructpaddingc)
+- [CMakeHercTestSync.c](#cmakeherctestsyncc)
 
-### [CMakeHercTestAtomic.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestAtomic.c
+### [CMakeHercTestAtomic.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestAtomic.c)
 
-### [CMakeHercTestC11Atomic.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestC11Atomic.c
+### [CMakeHercTestC11Atomic.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestC11Atomic.c)
 
-### [CMakeHercTestC99FlexArrays.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestC99FlexArrays.c
+### [CMakeHercTestC99FlexArrays.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestC99FlexArrays.c)
 
-### [CMakeHercTestPackedStruct.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestPackedStruct.c
+### [CMakeHercTestPackedStruct.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestPackedStruct.c)
 
-### [CMakeHercTestRegparm3.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestRegparm3.c
+### [CMakeHercTestRegparm3.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestRegparm3.c)
 
-### [CMakeHercTestStrictAliasing.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestStrictAliasing.c
+### [CMakeHercTestStrictAliasing.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestStrictAliasing.c)
 
-### [CMakeHercTestStructPadding.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestStructPadding.c
+### [CMakeHercTestStructPadding.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestStructPadding.c)
 
-### [CMakeHercTestSync.c](https://github.com/hercules-390/hyperion/blob/master/CMake/)CMakeHercTestSync.c
+### [CMakeHercTestSync.c](https://github.com/hercules-390/hyperion/blob/master/CMake/CMakeHercTestSync.c)
 
 
 ***
