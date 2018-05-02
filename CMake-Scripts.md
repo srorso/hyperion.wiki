@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [CMake Scripts](CMake-Build-Scripts-For-Hercules) ▸ **CMakeLists.txt**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ **CMake Scripts**
 
 CMakeLists.txt files in the Hyperion source directory and the subdirectories crypto and decNumber.
 

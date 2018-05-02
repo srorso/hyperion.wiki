@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [CMake Scripts](CMake-Build-Scripts-For-Hercules) ▸ **CMake HOWTO**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ **CMake HOWTO**
 
 - [Add a source file](#add-a-source-file)
 - [Add an executable or library](#add-an-executable-or-library)
