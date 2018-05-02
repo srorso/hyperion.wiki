@@ -19,7 +19,7 @@
 - [Tracing](PTT-Facility)
 - [The Runtest Facility](RUNTEST)
 
-#### [CMake Build Logic](CMake-Build-Scripts-For-Hercules)
+#### [CMake Build Logic](CMake-Build-Logic)
 - [HOWTO](CMake-HOWTO)
 - [Overview](CMake-Overview)
 - [The Scripts](CMake-Scripts)
