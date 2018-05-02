@@ -55,6 +55,8 @@ When using a single-configuration build tool (GNU or BSD Make, JOM, Ninja, NMake
 
 When using a multi-configuration build tool (Visual C Express Edition, Visual Studio, Xcode), The build configuration is selected when the build tool is invoked.  CMake need not be re-run to build a different build configuration. 
 
+The CMake scripts for Hercules are coded as if the build tool supports multiple configurations, and unique options are set for each supported configuration.  When a single-configuration build tool is being used, the CMake package ensures the options used in the created build tool script reflect the configuration specified when CMake is run.  
+
 Note: on macOS, the build configuration passed to CMake or CTest is case sensitive; `release` is _not_ the same as `Release`.  On Windows, the build configuration name is not case sensitive.  
 
 ### External Packages

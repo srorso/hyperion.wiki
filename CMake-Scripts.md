@@ -4,21 +4,24 @@
 
 The CMake build scripts include the following:
 
-[CMakeLists.txt](CMake-CMakeLists.txt) files in each of three directories
+[CMakeLists.txt](CMake-CMakeLists.txt) files in the Hercules source directory, the decNumber subdirectory, and the tests subdirectory.  
 
-CMake scripts in subdirectory CMake with file extension .cmake, organized as follows:
-- Common functions (Herc0x.cmake)
+The remaining scripts are in the CMake directory.
+
+CMake scripts with file extension .cmake, organized as follows:
+- Common functions [Herc0x.cmake](CMake-Herc0x)
 - Build options definition and syntax edits ([Herc1x.cmake](CMake-Herc1x))
 - Probes of the target system, userland, and c compiler ([Herc2x.cmake](CMake-Herc2x))
 - Set compiler-specific options [Herc3x.cmake](CMake-Herc3x)
 - Create CMake targets for external packages [Herc41_CreateTargets.cmake](CMake-Herc3x)
 - Create CMake targets for Hercules [Herc6x.cmake]((CMake-Herc6x))
 
-A set of c sample programs used to test compiler and system properties, also in subdirectory CMake.  
+A set of [c sample programs](CMake-C-Programs) used to test compiler and system properties.
 
-Two configuration prototype files with file extension .in, in CMake.
+Three [configuration prototype files](CMake-Prototype-Files) with file extension .in.
 
 Comments within the build scripts are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
+
 
 
 ***
