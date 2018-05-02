@@ -13,12 +13,25 @@ Four utility scripts provide standardized functionality for the remaining CMake 
 ----
 #### [Herc01\_GitVer](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc01_GitVer.cmake)
 
-----
-#### [Herc02\_ExtPackageBuild](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc01_ExtPackageBuild.cmake)
+This CMake script checks if the Hercules source directory is a repository clone.  If it is, it uses git commands to extract the status of the repository.  The script then runs `configure_file` to create a commitinfo.h header using the extracted status.  
+
+If the source directory is not a cloned repository or if the git commands fail, dummy values are used to populate commitinfo.h
+
+This CMake script is the target of an Add\_Custom\_Command call in [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake]) and is executed directly by the root [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) script.  
 
 ----
-#### [Herc03\_CopySharedLib](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc01_CopySharedLib.cmake)
+#### [Herc02\_ExtPackageBuild](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake)
 
+This script contains the herc_ExtPackageBuild function.  The function is defined in a separate script only because it is a long function.  Logically it would make sense to include it in Herc00\_Includes.cmake if it were shorter.  
+
+This function clones an external package, runs a CMake configure on it, and imports the target created by the CMake configure.  It also does the externalproject_add command to cause the cloned external package to be configured and built when Hercules is configured and built.  
+
+----
+#### [Herc03\_CopySharedLib](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc03_CopySharedLib.cmake)
+
+This CMake script is the target of Add\_Custom\_Command calls in Herc65\_ExtPackageWinCopy.cmake.  The added commands ensure that shared libraries created by executable packages are copied to the Hercules binary directory when Hercules is built on Windows.
+
+This script and the commands are not needed on UNIX-like and macOS builds because the shared libraries are located using the RPATH setting in the calling executable or shared library.
 
 ***
 

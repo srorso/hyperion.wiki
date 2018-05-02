@@ -1,20 +1,16 @@
 > [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc3x.cmake**
 
-The Herc3x scripts, one per supported compiler, set the compiler flags as needed to implement the build options selected by the builder for each supported configuration.   
+The Herc3x scripts, one per supported compiler, set the compiler flags as needed to implement the build options selected by the builder for each supported configuration.    Not all build options cause c compiler flags to be set.  
 
-  - Herc31\_CoptsAppleGNU - gcc on (very old) macOS systems
-  - Herc31\_CoptsGNU - gcc or clang on other than macOS
-  - Herc31\_CoptsMSVC - Microsoft Visual Studio C (MVSC)
-  - Herc31\_CoptsUnknown - unrecognized compiler (includes for the nonce clang on macOS)
+- [Herc31\_CoptsAppleGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsAppleGNU.cmake) - gcc on very old macOS systems
+- [Herc31\_CoptsClang.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsClang.cmake) - clang on UNIX-like systems and macOS
+- [Herc31\_CoptsGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsGNU.cmake) - gcc on UNIX-like systems
+- [Herc31\_CoptsMSVC.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsMSVC.cmake) - Microsoft Visual Studio C (MVSC)
+- [Herc31\_CoptsUnknown.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsUnknown.cmake) - unrecognized compiler 
   
+For known c compilers, optimization flags are also set for Release build configurations.  These may be as specified by the builder in `-DOPTIMIZATION=\<string>` or the script may automatically determine appropriate optimization flags based on the target processor and c compiler.
 
-- [Herc20\_TargetEnv.cmake](#herc20\_targetenv) - Probe target hardware and OS
-- [Herc22\_Userland.cmake](#herc22\_userland) - Probe UNIX-like and macOS userland
-- [Herc22\_UserlandWin.cmake](#herc22\_userlandwin) - Probe Windows userland
-- [Herc22\_TargetEnv.cmake](#herc22\_targetenv) - Probe target hardware and OS
-- [Herc25\_Compilergcclike.cmake](#herc25\_compilergcclike) - Probe gcc-like compilers
-- [Herc25\_CompilerMSVC.cmake](#herc25\_compilermsvc) - Probe MSVC compilers
-- [Herc28\_OptSelect](#herc28\_optselect) - Set build options
+Automatic optimization is not possible for unrecognized c compilers, although the builder can provide an optimization string and/or additional c compiler options.  
 
 
 ***

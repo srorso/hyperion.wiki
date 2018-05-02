@@ -3,14 +3,15 @@
 
 - Herc60\_CreateTargets is run to create all Hercules targets.  Mapping of source file names to targets is in Herc61\_SlibSources.  
 
-- [Herc20\_TargetEnv.cmake](#herc20\_targetenv) - Probe target hardware and OS
-- [Herc22\_Userland.cmake](#herc22\_userland) - Probe UNIX-like and macOS userland
-- [Herc22\_UserlandWin.cmake](#herc22\_userlandwin) - Probe Windows userland
-- [Herc22\_TargetEnv.cmake](#herc22\_targetenv) - Probe target hardware and OS
-- [Herc25\_Compilergcclike.cmake](#herc25\_compilergcclike) - Probe gcc-like compilers
-- [Herc25\_CompilerMSVC.cmake](#herc25\_compilermsvc) - Probe MSVC compilers
-- [Herc28\_OptSelect](#herc28\_optselect) - Set build options
+- [Herc60\_CreateTargets.cmake](#herc60_createtargets) - Create targets to build Hercules executables, libraries, and loadable modules.  
+- [Herc61\_SlibSource.cmake](#herc61_slibsource) - Create source file and header lists for Hercules targets.
+- [Herc65\_ExtPackageWinCopy.cmake](#herc65_extpackagewincopy) - Copy package libraries to binary directory.
 
+### [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake])
+
+### [Herc61\_SlibSource.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc61_SlibSource.cmake])
+
+### [Herc65\_ExtPackageWinCopy.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc65_ExtPackageWinCopy.cmake])
 
 ***
 
