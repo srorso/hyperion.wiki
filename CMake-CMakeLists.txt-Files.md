@@ -42,7 +42,7 @@ This straightforward script uses information collected by the main CMakeLists.tx
 This straightforward script uses information collected by the main CMakeLists.txt to compile the dyncrypt dynamically loaded module.  Because dyncrypt includes `config.h`, it is sensitive to the external packages used to provide BZip2, PCRE (Windows only), and Zlib.  Dependencies are added for any of those three packages that will be built by Hercules so their headers are available when dyncrypt is compiled.  
 
 ***
-This Wiki Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative
+This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative
 Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
 this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send
 a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.

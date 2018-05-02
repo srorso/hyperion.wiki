@@ -1,5 +1,23 @@
 > [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ **CMake Scripts**
 
+### The CMake Scripts
+
+The CMake build scripts include the following:
+
+- [CMakeLists.txt](CMake-CMakeLists.txt-Files) files in each of three directories
+- CMake scripts in subdirectory CMake with file extension .cmake, organized as follows:
+	- Common functions (Herc0x.cmake)
+	- Build options definition and syntax edits ([Herc1x.cmake](CMake-herc1x))
+	- Probes of the target system, userland, and c compiler ([Herc2x.cmake](CMake-Herc2x))
+	- Set compiler-specific options (Herc3x.cmake)
+	- Create CMake targets for external packages (Herc41_CreateTargets.cmake)
+	- Create CMake targets for Hercules (herc6x.cmake)
+- A set of c sample programs used to test compiler and system properties, also in subdirectory CMake.  
+- Two configuration prototype files with file extension .in, in CMake.
+
+Comments within the build scripts are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
+
+
 CMakeLists.txt files in the Hyperion source directory and the subdirectories crypto and decNumber.
 
 ### [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) in the Source Directory
@@ -42,7 +60,5 @@ This straightforward script uses information collected by the main CMakeLists.tx
 This straightforward script uses information collected by the main CMakeLists.txt to compile the dyncrypt dynamically loaded module.  Because dyncrypt includes `config.h`, it is sensitive to the external packages used to provide BZip2, PCRE (Windows only), and Zlib.  Dependencies are added for any of those three packages that will be built by Hercules so their headers are available when dyncrypt is compiled.  
 
 ***
-This Wiki Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative
-Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
-this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send
-a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
+this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.

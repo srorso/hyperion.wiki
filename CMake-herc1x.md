@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [CMake Scripts](CMake-Build-Scripts-For-Hercules) ▸ **Herc1\*.cmake**
+> [Wiki](Home) ▸ [CMake Build Logic](CMake-Build-Logic) ▸ [CMake Scripts](CMake-Scripts) ▸ **Herc1\*.cmake**
 
 Two scripts define the Hercules build options, set defaults for those options, and edit user-provided option values.
 - [Herc10\_OptDef.cmake](#herc10\_optdef) - Define available build options
@@ -35,7 +35,5 @@ For Windows builds that include Open Object Rexx and/or Regina Rexx, ensures tha
 
 ***
 
-This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative
-Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
-this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send
-a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
+this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.

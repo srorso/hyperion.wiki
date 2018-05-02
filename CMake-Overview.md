@@ -69,9 +69,16 @@ Hercules uses the following external packages.  SoftFloat-3a For Hercules is req
 
 **PCRE** (Windows only; not required for UNIX-like or macOS target systems.)  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  The build scripts will clone and build PCRE  from the Hercules-390 github project, or it will use a previously built PCRE if -DPCRE_DIR points to it.  
 
+Each external package is built with the same build tool and for the same configuration as Hercules itself.  
+
 ### The External Package Directory
 
+The Hercules CMake scripts normally create an external package directory within the Hercules build directory.  This package directory is used for the source directory tree and the build directory tree for each external package.  
 
+A Hercules build option `-DEXTPKG_DIR=` can be used to relocate the external package directory outside of the Hercules build tree.  This option can also be used to share a single external package directory with several Hercules build trees.  There are restrictions on sharing an external package directory.  The following conditions apply:
+
+- Every Hercules build tree sharing an external package directory must use the same build tool.  It is not possible for a build tree that uses Ninja to share an external package directory with a build tree that uses GNU Make.  
+- For single-configuration build tools, the same configuration must be built.  
 
 ### REXX Packages
 
@@ -81,28 +88,8 @@ On UNIX-like systems and macOS, the CMake scripts expect the REXX package(s) to 
 
 On Windows, the CMake scripts query the Windows Registry to find the installation directory for each REXX package.  If building a 32-bit Hercules on a 64-bit system, the scripts look for a 32-bit version of each REXX package.  
 
-### The CMake Scripts
-
-The CMake build scripts include the following:
-
-- [CMakeLists.txt](CMake-CMakeLists.txt-Files) files in each of three directories
-- CMake scripts in subdirectory CMake with file extension .cmake, organized as follows:
-	- Common functions (Herc0x.cmake)
-	- Build options definition and syntax edits ([Herc1x.cmake](CMake-herc1x))
-	- Probes of the target system, userland, and c compiler ([Herc2x.cmake](CMake-Herc2x))
-	- Set compiler-specific options (Herc3x.cmake)
-	- Create CMake targets for external packages (Herc41_CreateTargets.cmake)
-	- Create CMake targets for Hercules (herc6x.cmake)
-- A set of c sample programs used to test compiler and system properties, also in subdirectory CMake.  
-- Two configuration prototype files with file extension .in, in CMake.
-
-Comments within the build scripts are detailed and authoritative for the operation of each script.  The links above provide overview information about each script group and its members.  
-
-
 
 ***
 
-This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative
-Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
-this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send
-a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+This Wiki page Copyright © 2018 by Stephen R. Orso.  This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.  To view a copy of
+this license, visit  http://creativecommons.org/licenses/by-sa/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
