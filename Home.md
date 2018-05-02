@@ -19,6 +19,9 @@ z/Architectures.
 
 This wiki provides information for Hyperion developers.  
 
+- [Notes on Building & Running Hercules](Building-&-Running)
+- [Information For Developers](For-Developers)
+- [Hercules Problem Determination](Problem-Determination)
 - [CMake Build Logic](CMake-Build-Logic)
 
 For detailed documentation of how to build and run Hercules, please see the project web site at:
