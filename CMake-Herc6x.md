@@ -7,11 +7,13 @@
 - [Herc61\_SlibSource.cmake](#herc61_slibsource) - Create source file and header lists for Hercules targets.
 - [Herc65\_ExtPackageWinCopy.cmake](#herc65_extpackagewincopy) - Copy package libraries to binary directory.
 
-### [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake])
+### [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake)
 
-### [Herc61\_SlibSource.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc61_SlibSource.cmake])
 
-### [Herc65\_ExtPackageWinCopy.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc65_ExtPackageWinCopy.cmake])
+
+### [Herc61\_SlibSource.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc61_SlibSource.cmake)
+
+### [Herc65\_ExtPackageWinCopy.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc65_ExtPackageWinCopy.cmake)
 
 ***
 

@@ -5,6 +5,9 @@
 - [Add a header test](#add-a-header-test)
 - [Add a runtest case](#add-a-runtest-case)
 - [Other activities](#other-activities)
+	+ [Add a New External Package](#add-a-new-external-package)
+	+ [Add a New Configuration Type](#add-a-new-configuration-type)
+	+ [Add Support for a New Compiler](#add-support-for-a-new-compiler)
 
 ### Add a Source File
 
@@ -90,7 +93,21 @@ Edit [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMake
 
 You do not need to change Herc10\_OptDef.cmake nor Herc12\_OptEdit.cmake because the configuration type is specified by a CMake option, not by a Hercules CMake option.  
 
+##### Add Support for a New Compiler
 
+CMake needs to recognize and support the new compiler.  See
+
+> https://cmake.org/cmake/help/v3.4/variable/CMAKE_LANG_COMPILER_ID.html 
+
+for a list of valid CMake compiler identifiers as of CMake 3.4, the baseline version of CMake required to build Hercules.  Newer versions of CMake may support additional compilers.  
+
+First, code a Herc31\_COpts\<compiler>.cmake script to set compiler flags and options for Release and Debug build configurations, and for any build configurations that may have been added.  Use the existing Herc31 modules as a starting point if that is helpful.  If the new compiler is based on gcc or is sufficiently like gcc, you might start with  [Herc31\_CoptsGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsGNU.cmake).  It is not likely that you will be able to re-use an existing module.
+
+Second, code a Herc25\_Compiler\<compiler>.cmake script to probe the new compiler's capabilities and set variables as needed.  As with the Herc31\_COpts script, you might be able to use an existing script.  If the new compiler is sufficiently gcc-like, you make be able to use [Herc25\_Compilergcclike.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc25_Compilergcclike.cmake) either as a starting point or as the compiler test script, just as Herc25\_Compilergcclike.cmake is used to test both gcc and clang.  
+
+Third, change [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) to add the CMake identification of the new compiler to the list variable `herc_Compilers`.  
+
+Fourth, change CMakeLists.txt to test the CMake variable CMAKE\_C\_COMPILER\_ID for the CMake identification of the new compiler when selecting the Herc25 probe script and the Herc31 options-setting script (two edits).  
 
 ***
 

@@ -7,6 +7,7 @@
 - [External Packages](#external-packages) - BZip2, PCRE, SoftFloat-3a, Zlib
 - [The External Package Directory](#the-external-package-directory)
 - [REXX Packages](#rexx-packages) - Open Object Rexx, Regina Rexx 
+- [Error Message Display](#error-message-display) - All errors are listed at the end
 
 ### Supported Target Systems
 
@@ -90,6 +91,12 @@ On UNIX-like systems and macOS, the CMake scripts expect the REXX package(s) to 
 
 On Windows, the CMake scripts query the Windows Registry to find the installation directory for each REXX package.  If building a 32-bit Hercules on a 64-bit system, the scripts look for a 32-bit version of each REXX package.  
 
+
+### Error Message Display
+
+All errors detected by the CMake scripts are displayed at the end of the CMake configure step.  CMake can generate a lot of output as it performs its probes of the system, compiler, and userland.  As errors are detected, they are stored in an array by the function herc\_Save\_Error in [Herc00\_Includes](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc00_Includes.cmake).  
+
+After compiler options have been set by the appropriate [Herc31](CMake-Herc3x) routine, [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) checks the error message count.  If it is non-zero, all error messages are listed and the build is terminated.  
 
 ***
 
