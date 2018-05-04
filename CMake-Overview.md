@@ -36,7 +36,7 @@ The CMake scripts for Hercules will create build scripts and configuration files
 |GNU Make|Single|BSD, Linux, macOS, Solaris| N/A|
 |JOM   | Single |Windows | [https://wiki.qt.io/Jom](https://wiki.qt.io/Jom). A replacement for NMake that includes support for parallel builds.|
 |Ninja | Single |BSD, Linux, macOS, Solaris, Windows|[https://ninja-build.org](https://ninja-build.org).  An alternative to Make with a focus on speed.  It is faster; give it a try|
-|NMake | Single |Windows| Deprecated by Microsoft. A stand-alone build tool provided with older Microsoft Software Development Kits, older versions of Visual Studio, and with Visual C Express Edition 2008.  |
+|NMake | Single |Windows| A stand-alone build tool provided with older Microsoft Software Development Kits, older and current versions of Visual Studio, and with Visual C Express Edition 2008.  |
 |Visual Studio| Multiple|Windows|Can use the command line build tool devenv or MSBuild, or build in the IDE.  Visual Studio 2017 Build Tools can be used.|
 |Xcode| Multiple|macOS|Can use the command line build tool Xcode-build or build in the IDE.  Xcode Command Line Tools can be used.|
 
@@ -64,13 +64,15 @@ Note: on macOS, the build configuration passed to CMake or CTest is case sensiti
 
 Hercules uses the following external packages.  SoftFloat-3a For Hercules is required.  All others are optional, and if omitted, certain Hercules capabilities will not be included.  Build options exist to use previously-built external packages, and a build option allows multiple Hercules builds to share external package builds.   Absent options, external packages are built in the Hercules build directory.  
 
-**SoftFloat-3a**:  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project, or it will use a previously built SoftFloat-3a For Hercules if -DS3FH_DIR points to it.  
+All external packages built by Hercules are retrieved from repositories in the Hercules-390 github project.  The repositories contain the external package and CMake scripts to build that package with the options required for Hercules.  The scripts also create import targets to simplify the connection from the Hercules CMake scripts to the contents of the packages.  The shared libraries built by the package scripts have Hercules-specific prefixes so that they can be installed with Hercules in a standard system directory, perhaps `/usr/local/bin`, without impairing the system's use of the corresponding general purpose library.  For example, `h390zlib.so` is used instead of `zlib.so`.
 
-**BZip**: If the system-installed version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than the version in the Hercules-390 project, the Hercules-390 repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.
+[**SoftFloat-3a**](https://github.com/hercules-390/SoftFloat-3a):  The build scripts will clone and build SoftFloat-3a For Hercules from the Hercules-390 github project, or it will use a previously built SoftFloat-3a For Hercules if -DS3FH_DIR points to it.  
 
-**Zlib**: If the version of the Zlib development library is at least as new as the version in the Hercules-390 project, it is used.  If Zlib is not installed or is older than that in the Hercules-390 project, the Hercules-390 repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
+[**BZip** (h390BZip)](https://github.com/hercules-390/h390BZip): If the system-installed version of the BZip2 development library is at least as new as the version in the Hercules-390 project, it is used.  If BZip2 is not installed or is older than the version in the Hercules-390 project, the Hercules-390 repository for BZip2 is cloned and built during the Hercules build.  Build options exist to force use of the system-installed BZip2.
 
-**PCRE** (Windows only; not required for UNIX-like or macOS target systems.)  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  The build scripts will clone and build PCRE  from the Hercules-390 github project, or it will use a previously built PCRE if -DPCRE_DIR points to it.  
+[**Zlib** (h390Zlib)](https://github.com/hercules-390/h390Zlib): If the version of the Zlib development library is at least as new as the version in the Hercules-390 project, it is used.  If Zlib is not installed or is older than that in the Hercules-390 project, the Hercules-390 repository for Zlib is cloned and built during the Hercules build.  Build options exist to force use of the system-installed Zlib.
+
+[**PCRE** (h390PCRE)](https://github.com/hercules-390/h390PCRE) (Windows only; not required for UNIX-like or macOS target systems.)  PCRE provides regular expression support to the Hercules Automatic Operator, which allows regular expressions in message definitions.  The build scripts will clone and build PCRE  from the Hercules-390 github project, or it will use a previously built PCRE if -DPCRE_DIR points to it.  
 
 Each external package is built with the same build tool and for the same configuration as Hercules itself.  
 
@@ -94,7 +96,7 @@ On Windows, the CMake scripts query the Windows Registry to find the installatio
 
 ### Error Message Display
 
-All errors detected by the CMake scripts are displayed at the end of the CMake configure step.  CMake can generate a lot of output as it performs its probes of the system, compiler, and userland.  As errors are detected, they are stored in an array by the function herc\_Save\_Error in [Herc00\_Includes](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc00_Includes.cmake).  
+All errors detected by the CMake scripts are displayed at the end of the CMake configure step.  CMake can generate a lot of output as it performs its probes of the system, compiler, and userland.  As errors are detected, they are stored in an array by the function herc\_Save\_Error in [Herc00\_Includes.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc00_Includes.cmake).  
 
 After compiler options have been set by the appropriate [Herc31](CMake-Herc3x) routine, [CMakeLists.txt](https://github.com/hercules-390/hyperion/blob/master/CMakeLists.txt) checks the error message count.  If it is non-zero, all error messages are listed and the build is terminated.  
 

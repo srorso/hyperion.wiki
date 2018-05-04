@@ -75,7 +75,7 @@ If you plan to work in other areas of the CMake scripts, you should review all o
 
 ##### Add a New External Package
 
-The script [Herc41\__Herc41__ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake) builds external packages by calling function `herc_ExtPackageBuild()` in script [Herc02\_ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake).  
+The script [Herc41\_ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake) builds external packages by calling function `herc_ExtPackageBuild()` in script [Herc02\_ExtPackageBuild.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc02_ExtPackageBuild.cmake).  
 
 You will also need to change [Herc10\_OptDef.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc10_OptDef.cmake) and [Herc12\_OptEdit.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc12_OptEdit.cmake) to add and edit options that control building the new package or using one installed on the system.  [Herc60\_CreateTargets.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc60_CreateTargets.cmake) will also need changes to use the imported target for the new external package when linking Hercules components.  
 
@@ -101,7 +101,7 @@ CMake needs to recognize and support the new compiler.  See
 
 for a list of valid CMake compiler identifiers as of CMake 3.4, the baseline version of CMake required to build Hercules.  Newer versions of CMake may support additional compilers.  
 
-First, code a Herc31\_COpts\<compiler>.cmake script to set compiler flags and options for Release and Debug build configurations, and for any build configurations that may have been added.  Use the existing Herc31 modules as a starting point if that is helpful.  If the new compiler is based on gcc or is sufficiently like gcc, you might start with  [Herc31\_CoptsGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_CoptsGNU.cmake).  It is not likely that you will be able to re-use an existing module.
+First, code a Herc31\_COpts\<compiler>.cmake script to set compiler flags and options for Release and Debug build configurations, and for any build configurations that may have been added.  Use the existing Herc31 modules as a starting point if that is helpful.  If the new compiler is based on gcc or is sufficiently like gcc, you might start with  [Herc31\_COptsGNU.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc31_COptsGNU.cmake).  It is not likely that you will be able to re-use an existing module.
 
 Second, code a Herc25\_Compiler\<compiler>.cmake script to probe the new compiler's capabilities and set variables as needed.  As with the Herc31\_COpts script, you might be able to use an existing script.  If the new compiler is sufficiently gcc-like, you make be able to use [Herc25\_Compilergcclike.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc25_Compilergcclike.cmake) either as a starting point or as the compiler test script, just as Herc25\_Compilergcclike.cmake is used to test both gcc and clang.  
 

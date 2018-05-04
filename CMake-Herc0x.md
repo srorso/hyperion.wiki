@@ -4,7 +4,7 @@ Four utility scripts provide standardized functionality for the remaining CMake 
 
 - [Herc00\_Includes.cmake](#herc00\_includes) - standardized functions
 - [Herc01\_GitVer.cmake](#herc01\_gitver) - create commitinfo.h from git status
-- [Herc02\_ExtPackageBuild.cmake](#Herc02\_extpackagebuild.cmake) - Build an external package
+- [Herc02\_ExtPackageBuild.cmake](#Herc02\_extpackagebuild) - Build an external package
 - [Herc03\_CopySharedLib.cmake](#herc03\_copysharedlib) - (Windows) copy shared library
 
 #### [Herc00\_Includes](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc00_Includes.cmake) 
