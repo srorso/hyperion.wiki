@@ -13,7 +13,7 @@
 
 Edit [Herc61\_SlibSource.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc61_SlibSource.cmake).  Add the new file name to the `<target>_sources` CMake variable, where \<target> is the name of the executable, shared library, or loadable module that should include the new file.  
 
-Header files should be added to the same target as the c progarm that uses them.  Global header files should be added to `headers_sources`.  
+Header files should be added to the same target as the c program that uses them and to `headers_sources`.  Global header files just be should be added to `headers_sources`.  
 
 At the end of Herc61\_SlibSource.cmake, the source file variables are altered as required for a Windows build.  If the file being added is for Windows only, it should be added here.  If the file being added is not used for Windows, it should be removed here.   
 

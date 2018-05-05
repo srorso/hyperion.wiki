@@ -80,7 +80,9 @@ This function clones an external package, runs a CMake configure on it, and impo
 
 This CMake script is the target of Add\_Custom\_Command calls in [Herc65\_ExtPackageWinCopy.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc65_ExtPackageWinCopy.cmake).  The added commands ensure that shared libraries created by executable packages are copied to the Hercules binary directory when Hercules is built on Windows.
 
-This script and the commands are not needed on UNIX-like and macOS builds because the shared libraries are located using the RPATH set in the calling executable or shared library.
+The added commands, one Add\_Custom\_Command for each external package, are run each time Hercules is built.   
+
+This script and the commands are not needed on UNIX-like and macOS builds because the shared libraries are located using the RPATH set in the calling executable or shared library.  CMake sets RPATH to include the build directories of all external packages not retrieved from system libraries.  
 
 ***
 
