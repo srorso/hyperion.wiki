@@ -15,11 +15,9 @@ This script defines what gets built when compiling Hercules and the order used t
 - Builds decNumber
 - Creates targets for the five Hercules shared libraries.  Regina Rexx and/or Open Object Rexx are included in `herc` if they were selected or defaulted.  
 - Adds any external packages to be built by Hercules as dependencies of `herc` so they are built before `herc`.
-- Creates targets for the 14 device driver loadable modules.  
-- Creates targets for the remaining five loadable modules
+- Creates targets for the 19 loadable modules, 14 for device emulation and five for optional functions.
 - If building on Windows or macOS, creates a dependency for each of the 19 loadable modules on the `herc` shared library.  Windows and macOS require a dependent shared library to exist at link time; UNIX-like systems do not.  
-- Creates targets for the 22 utility executables.  
-- If building on Windows, creates a target for `conspawn`, and executable that allows the `sh` command to be used in Windows.  
+- Creates targets for the 22 utility executables and, if building on Windows, a target for `conspawn`, which allows the `sh` command to be used in Windows.  
 - Creates the target for the main executable `hercules`. 
 - If supported on the target system, creates a target for `hercifc`, a utility that configures tun/tap network interface(s) for CTC operation.  Script [Herc20_TargetEnv.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc20_TargetEnv.cmake) determines whether `hercifc` should be built.  
 - Clones the [html](https://github.com/hercules-390/html) repository from the Hercules-390 github project.  Some testing is needed here to ensure that updates to the html repository are propagated to the build directory automatically.  
