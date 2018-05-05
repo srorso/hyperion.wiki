@@ -4,7 +4,7 @@ Four utility scripts provide standardized functionality for the remaining CMake 
 
 - [Herc00\_Includes.cmake](#herc00\_includes) - standardized functions
 - [Herc01\_GitVer.cmake](#herc01\_gitver) - create commitinfo.h from git status
-- [Herc02\_ExtPackageBuild.cmake](#Herc02\_extpackagebuild) - Build an external package
+- [Herc02\_ExtPackageBuild.cmake](#herc02\_extpackagebuild) - Build an external package
 - [Herc03\_CopySharedLib.cmake](#herc03\_copysharedlib) - (Windows) copy shared library
 
 #### [Herc00\_Includes](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc00_Includes.cmake) 
@@ -78,9 +78,9 @@ This function clones an external package, runs a CMake configure on it, and impo
 ----
 #### [Herc03\_CopySharedLib](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc03_CopySharedLib.cmake)
 
-This CMake script is the target of Add\_Custom\_Command calls in Herc65\_ExtPackageWinCopy.cmake.  The added commands ensure that shared libraries created by executable packages are copied to the Hercules binary directory when Hercules is built on Windows.
+This CMake script is the target of Add\_Custom\_Command calls in [Herc65\_ExtPackageWinCopy.cmake](https://github.com/hercules-390/hyperion/blob/master/CMake/Herc65_ExtPackageWinCopy.cmake).  The added commands ensure that shared libraries created by executable packages are copied to the Hercules binary directory when Hercules is built on Windows.
 
-This script and the commands are not needed on UNIX-like and macOS builds because the shared libraries are located using the RPATH setting in the calling executable or shared library.
+This script and the commands are not needed on UNIX-like and macOS builds because the shared libraries are located using the RPATH set in the calling executable or shared library.
 
 ***
 
